@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 from rapidfuzz import fuzz, process
 
 DEFAULT_CORPUS = Path(__file__).resolve().parents[3] / "corpus"
@@ -220,7 +220,7 @@ def _reset_state_for_tests() -> None:
     _state = None
 
 
-mcp = FastMCP("cpp26-ref")
+mcp = MCPServer("cpp26-ref")
 
 
 @mcp.tool()
